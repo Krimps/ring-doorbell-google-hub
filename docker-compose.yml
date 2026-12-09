@@ -1,0 +1,20 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: ring-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1884:1883"   # host port for HA MQTT; change if taken
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+  ring-mqtt:
+    image: tsightler/ring-mqtt:latest
+    container_name: ring-mqtt
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    ports:
+      - "8554:8554"   # RTSP live streams
+      - "55123:55123" # one-time Ring login / 2FA web UI
+    volumes:
+      - ./data:/data

@@ -1,0 +1,20 @@
+- id: ring_doorbell_hub_preview
+  alias: "Ring Doorbell to Google Hub Live"
+  trigger:
+    - platform: mqtt
+      topic: "ring/<LOCATION_ID>/camera/<CAMERA_ID>/ding/state"
+      payload: "ON"
+  action:
+    - action: webrtc.dash_cast
+      data:
+        entity_id: <NEST_HUB_MEDIA_PLAYER>
+        entity: <GENERIC_CAMERA_ENTITY>
+        hass_url: http://<HA_IP>:8123
+        force: true
+        extra:
+          mode: webrtc,mse
+    - delay:
+        seconds: 30
+    - action: media_player.turn_off
+      target:
+        entity_id: <NEST_HUB_MEDIA_PLAYER>

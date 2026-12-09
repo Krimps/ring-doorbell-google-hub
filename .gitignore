@@ -1,0 +1,19 @@
+# Ring-MQTT state and local config — never commit these
+data/config.json
+data/ring-state.json
+data/*.json
+!data/config.json.example
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+*.token
+*token*.cache
+ring_token.cache
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
